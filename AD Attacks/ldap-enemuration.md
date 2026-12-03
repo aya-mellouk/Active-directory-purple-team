@@ -48,20 +48,21 @@ It is an attribute that stores an account's configuration as a numerical value w
 Bitwise AND matching rule (1.2.840.113556.1.4.803) to tell Active Directory to check whether the specific flag is enabled, rather than checking whether the entire attribute equals that number. If the flag is present, the account matches the filter.
 
 - Accounts with pre-auth :
-  ```
-ldapsearch -x -H ldap://DC-ip \
+  ``` ldapsearch -x -H ldap://DC-ip \
 -D 'username@domain.local' -W \
 -b 'DC=domain,DC=local' \
 '(&(objectClass=user)(userAccountControl:1.2.840.113556.1.4.803:=4194304))' \
-sAMAccountName```
+sAMAccountName ```
 
 this query search for account with the Dont-req-preauth enabled, these accounts can be used for as-req roasting attack.
 
 <img width="766" height="248" alt="image" src="https://github.com/user-attachments/assets/3f2c1c79-a6ea-4c58-90ea-7cd75a3943f2" />
+
 - Accounts with unconstrained delegation 
 use 524288 instead of 4194304
 this query enemurate objects with the option TRUSTED_FOR_DELEGATION flag enabled 
 Unconstrained delegation is dangerous because a compromised server may expose delegated Kerberos credentials
+
 <img width="786" height="251" alt="image" src="https://github.com/user-attachments/assets/0675f7f1-83a6-4fd7-ba57-b8f4b7f86bea" />
 
 
