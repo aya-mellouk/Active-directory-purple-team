@@ -22,5 +22,5 @@ note:  to generate the traffic try to access any network location with the victi
 <img width="561" height="75" alt="image" src="https://github.com/user-attachments/assets/90980c90-6b6d-4dae-9226-d6da3ac86c7e" />
 
 ## Key takeaways 
--this attack is wildly used by attackers and pentesters , the attacker just lunches the sniffing tool and waits.
--the success of this attack is mainly due the legitimate feature (LLMNR) that dosent have an authentication mechanism
+- this attack is wildly used by attackers and pentesters , the attacker just lunches the sniffing tool and waits.
+- the success of this attack is mainly due the legitimate feature (LLMNR) that dosent have an authentication mechanism
