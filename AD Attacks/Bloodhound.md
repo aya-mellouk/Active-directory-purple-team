@@ -5,3 +5,12 @@ BloodHound sees your Active Directory the same way an attacker does: not as a li
 This quickstart guide walks you through installing BloodHound Community Edition (BloodHound CE) using the BloodHound CLI (BH-CLI), which is a wrapper around Docker Compose.
 [bloodhound documentation](https://bloodhound.specterops.io/get-started/quickstart/community-edition-quickstart)
 
+## SharpHound: The Data Collector
+SharpHound is the official collector for BloodHound CE. It’s a compiled C# binary that runs on a domain-joined Windows machine, queries Active Directory through LDAP, and packages the results into a zip file you upload to BloodHound.
+note: Many AV and EDR products have signatures for SharpHound on disk.
+
+```
+SharpHound.exe -c All --zipfilename results.zip
+```
+This command collects comprehensive Active Directory information, including group memberships (including nested groups), ACLs and object permissions (GenericAll, GenericWrite, WriteDacl, Owns, etc.), active user sessions, local group memberships and administrator privileges, GPO links, domain and forest trusts, and Kerberos delegation configurations (unconstrained, constrained, and resource-based constrained delegation).
+
