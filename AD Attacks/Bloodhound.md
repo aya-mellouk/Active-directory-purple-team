@@ -14,3 +14,27 @@ SharpHound.exe -c All --zipfilename results.zip
 ```
 This command collects comprehensive Active Directory information, including group memberships (including nested groups), ACLs and object permissions (GenericAll, GenericWrite, WriteDacl, Owns, etc.), active user sessions, local group memberships and administrator privileges, GPO links, domain and forest trusts, and Kerberos delegation configurations (unconstrained, constrained, and resource-based constrained delegation).
 
+# Navigating BloodHound
+In the BloodHound CE web interface, click the upload button and select your zip file.
+BloodHound CE ships with pre-built queries that answer the most important red team questions immediately. Access them through the “Cypher” search panel or the pre-built query list.
+- **Kerberoastable Members of High Value Groups:**
+  
+  <img width="525" height="48" alt="image" src="https://github.com/user-attachments/assets/335f7e21-aea9-4db1-b487-66477f4aef72" />
+  
+- **AS-REP Roastable Users:**
+
+  <img width="601" height="155" alt="image" src="https://github.com/user-attachments/assets/e93b0028-49cd-42d4-81b1-f781274a8e72" />
+
+- **Principals with DCSync Rights:**
+
+ <img width="581" height="202" alt="image" src="https://github.com/user-attachments/assets/03910dfe-6423-4dd5-b28e-c1a67aaa5946" />
+
+- **Domain admins:**
+
+ <img width="608" height="150" alt="image" src="https://github.com/user-attachments/assets/cb333ff1-4e3d-4b0f-94cf-e8dbb3c48236" />
+
+
+  
+
+  
+
