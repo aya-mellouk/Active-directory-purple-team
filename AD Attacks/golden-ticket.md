@@ -28,3 +28,10 @@ lookupsid.py -hashes "ffffffffffffffffffffffffffffffff:$NT_HASH" "$DOMAIN/$USER@
   <img width="413" height="70" alt="image" src="https://github.com/user-attachments/assets/907c9a31-7830-49be-b1ca-c16b95eb9c3d" />
 
 <img width="598" height="190" alt="image" src="https://github.com/user-attachments/assets/c790bd9d-fd25-40a5-a1a7-f253c5daa0ce" />
+
+## Key takeaways
+
+- It is **not an initial access vector**: it requires prior compromise (DCSync rights or a dumped `NTDS.dit`) to steal the krbtgt hash.
+- Mimikatz defaults to a **10-year ticket lifetime** (vs ~10h for a legitimate TGT), making it a strong detection signal.
+- The forged ticket stays valid even if the impersonated user changes their password, since everything relies on the krbtgt key.
+- Mapped to **MITRE ATT&CK T1558.001** (Steal or Forge Kerberos Tickets: Golden Ticket).
