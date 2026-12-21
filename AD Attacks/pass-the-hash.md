@@ -26,3 +26,10 @@ on the workstation:
 4. These accounts have local administrator privileges on the target so we can use psexec to execute commands remotely using the ntlm authentication and the account hash
 
    <img width="762" height="402" alt="image" src="https://github.com/user-attachments/assets/3527b418-f36d-4220-ac86-4d467fd72a6c" />
+
+## Key takeaways
+
+- Pass-the-Hash (PtH) lets an attacker authenticate as a user by replaying their **NTLM hash** directly  no need to know or crack the cleartext password.
+- Requires a prior local compromise (SYSTEM or `SeBackupPrivilege` to dump the SAM, or LSASS memory) to obtain the hash — not an initial access vector by itself.
+- Main driver at scale: **shared local admin passwords** across machines (no LAPS), one hash dump unlocks every other host using the same local admin credentials.
+- Mapped to **MITRE ATT&CK T1550.002** (Use Alternate Authentication Material: Pass the Hash).
